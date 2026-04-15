@@ -1,0 +1,22 @@
+// Power BI DAX Measures to analyze the chatbot dataset
+
+// Measure to count total number of conversations
+TotalConversations = COUNTROWS('Conversations')
+
+// Measure to calculate average response time
+AverageResponseTime = AVERAGE('Conversations'[ResponseTime])
+
+// Measure to count total unique users
+TotalUniqueUsers = DISTINCTCOUNT('Conversations'[UserID])
+
+// Measure to calculate user satisfaction rate
+UserSatisfactionRate = DIVIDE(CALCULATE(COUNT('Feedback'[Satisfaction]), 'Feedback'[Satisfaction] = "Yes"), COUNT('Feedback'[Satisfaction]), 0)
+
+// Measure to get total number of messages sent
+TotalMessagesSent = SUM('Messages'[MessageCount])
+
+// Measure to count messages per conversation
+MessagesPerConversation = DIVIDE([TotalMessagesSent], [TotalConversations], 0)
+
+// Measure to analyze chatbot performance over time
+ChatbotPerformanceOverTime = SUMX(SUMMARIZE('Conversations', 'Conversations'[Date], "DailyConversations", COUNTROWS('Conversations')), [DailyConversations])
